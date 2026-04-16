@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { width: 1080px; height: 1350px; overflow: hidden; background: #0D1117; }
+
+    .card {
+      width: 1080px;
+      height: 1350px;
+      background: #0D1117;
+      font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
+      display: flex;
+      flex-direction: column;
+      padding: 72px 72px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg-circle {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(75,99,173,0.18) 0%, transparent 70%);
+      right: -100px;
+      bottom: 100px;
+      pointer-events: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+    .brand-badge {
+      background: #FF6B35;
+      color: #000;
+      font-size: 24px;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 6px;
+      letter-spacing: -0.02em;
+    }
+    .brand-label {
+      font-size: 26px;
+      color: #8B949E;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .main-title {
+      font-size: 68px;
+      font-weight: 800;
+      color: #FBF2A7;
+      letter-spacing: -0.05em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .main-title span { color: #FF6B35; }
+    .sub-title {
+      font-size: 32px;
+      color: #8B949E;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 44px;
+    }
+
+    .desc-box {
+      background: #1A2332;
+      border-left: 5px solid #4B63AD;
+      border-radius: 0 10px 10px 0;
+      padding: 26px 32px;
+      margin-bottom: 44px;
+    }
+    .desc-box p {
+      font-size: 28px;
+      color: #fff;
+      line-height: 1.65;
+      letter-spacing: -0.02em;
+    }
+    .desc-box p em {
+      font-style: normal;
+      color: #FBF2A7;
+      font-weight: 700;
+    }
+
+    .timeline { display: flex; flex-direction: column; gap: 0; flex: 1; }
+    .tl-item { display: flex; align-items: stretch; gap: 0; }
+    .tl-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 48px;
+      flex-shrink: 0;
+    }
+    .tl-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #4B63AD;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+    .tl-dot.last { background: #FF6B35; }
+    .tl-line { width: 2px; flex: 1; background: #1A2332; margin: 4px 0; }
+    .tl-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      padding: 10px 0 10px 20px;
+      border-bottom: 1px solid #1A2332;
+    }
+    .tl-item:last-child .tl-content { border-bottom: none; }
+    .tl-day { display: flex; align-items: center; gap: 14px; }
+    .day-label {
+      font-size: 24px;
+      font-weight: 700;
+      color: #4B63AD;
+      letter-spacing: 0;
+      min-width: 54px;
+    }
+    .day-label.last { color: #FF6B35; }
+    .date-text {
+      font-size: 26px;
+      color: #fff;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .problem-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #1A2332;
+      border: 1px solid #30363D;
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 24px;
+      color: #FBF2A7;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .problem-badge.final {
+      background: rgba(255,107,53,0.15);
+      border-color: #FF6B35;
+      color: #FF6B35;
+    }
+
+    .total-bar {
+      margin-top: 24px;
+      background: linear-gradient(90deg, #1D395E 0%, #1A2332 100%);
+      border-radius: 12px;
+      padding: 22px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .total-label {
+      font-size: 28px;
+      color: #fff;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .total-value {
+      font-size: 36px;
+      font-weight: 800;
+      color: #FBF2A7;
+      letter-spacing: -0.03em;
+    }
+    .total-value span { color: #FF6B35; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="bg-circle"></div>
+
+    <div class="brand">
+      <span class="brand-badge">SAMPLE</span>
+      <span class="brand-label">Weekly Learning Challenge</span>
+    </div>
+
+    <div class="main-title">7 Days<br><span>20 Lessons</span> Free Trial</div>
+    <div class="sub-title">Curated daily — with video guides</div>
+
+    <div class="desc-box">
+      <p>A focused path, one step at a time.<br>
+      Three short lessons each day — easy to finish,<br>
+      <em>measure your own progress</em> as you go.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-day"><span class="day-label">Day 1</span><span class="date-text">Mon</span></div>
+          <span class="problem-badge">Lessons 1 · 2 · 3</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-day"><span class="day-label">Day 2</span><span class="date-text">Tue</span></div>
+          <span class="problem-badge">Lessons 4 · 5 · 6</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-day"><span class="day-label">Day 3</span><span class="date-text">Wed</span></div>
+          <span class="problem-badge">Lessons 7 · 8 · 9</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-day"><span class="day-label">Day 4</span><span class="date-text">Thu</span></div>
+          <span class="problem-badge">Lessons 10 · 11 · 12</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-day"><span class="day-label">Day 5</span><span class="date-text">Fri</span></div>
+          <span class="problem-badge">Lessons 13 · 14 · 15</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-day"><span class="day-label">Day 6</span><span class="date-text">Sat</span></div>
+          <span class="problem-badge">Lessons 16 · 17 · 18</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot last"></div></div>
+        <div class="tl-content">
+          <div class="tl-day"><span class="day-label last">Day 7</span><span class="date-text">Sun</span></div>
+          <span class="problem-badge final">Lessons 19 · 20 Wrap-up!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="total-bar">
+      <span class="total-label">7 Days · Free Trial</span>
+      <span class="total-value">Total <span>20 Lessons</span></span>
+    </div>
+  </div>
+</body>
+</html>

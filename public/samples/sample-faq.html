@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1080px; height: 1350px; overflow: hidden; background: #0D1117; }
+.card {
+  width: 1080px; height: 1350px;
+  position: relative;
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif;
+  background: #0D1117;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 72px;
+  gap: 0;
+}
+.bg-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(75,99,173,0.18) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.top-label {
+  position: absolute;
+  top: 64px; left: 72px;
+  display: flex; align-items: center; gap: 12px;
+}
+.top-badge {
+  background: #FF6B35;
+  color: #000;
+  font-size: 24px;
+  font-weight: 800;
+  padding: 8px 22px;
+  border-radius: 100px;
+  letter-spacing: -0.02em;
+}
+.top-sub {
+  font-size: 26px;
+  color: rgba(255,255,255,0.45);
+  font-weight: 400;
+}
+.chat-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 40px;
+}
+.bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+.bubble-row.right { flex-direction: row-reverse; }
+.avatar {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: #1A2332;
+  border: 2px solid #4B63AD;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.bubble {
+  background: #1E2A3A;
+  border: 1px solid #4B63AD;
+  border-radius: 20px 20px 20px 6px;
+  padding: 24px 32px;
+  font-size: 30px;
+  color: #fff;
+  line-height: 1.55;
+  max-width: 78%;
+  font-weight: 400;
+}
+.bubble.right {
+  border-radius: 20px 20px 6px 20px;
+  background: #1D395E;
+  border-color: #4B63AD;
+  color: #fff;
+  font-weight: 500;
+}
+.bubble strong { color: #FBF2A7; font-weight: 700; }
+.bubble .acc { color: #FF6B35; font-weight: 700; }
+.headline-wrap {
+  margin-top: 56px;
+  text-align: center;
+  width: 100%;
+}
+.headline {
+  font-size: 76px;
+  font-weight: 800;
+  color: #FBF2A7;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+  text-shadow: 0 -4px 50px #000;
+}
+.sub {
+  margin-top: 20px;
+  font-size: 34px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.5;
+}
+.bottom-line {
+  position: absolute;
+  bottom: 60px;
+  left: 72px; right: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-size: 26px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0;
+}
+.card-num {
+  font-size: 26px;
+  color: rgba(255,255,255,0.25);
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="bg-glow"></div>
+
+  <div class="top-label">
+    <span class="top-badge">FAQ</span>
+    <span class="top-sub">Common Questions</span>
+  </div>
+
+  <div class="chat-wrap">
+    <div class="bubble-row">
+      <div class="avatar">💬</div>
+      <div class="bubble">
+        Can I edit text and shapes<br>after importing the HTML?
+      </div>
+    </div>
+    <div class="bubble-row right">
+      <div class="avatar">✨</div>
+      <div class="bubble right">
+        <strong>Absolutely — that's the point.</strong><br>
+        Each element becomes an editable<br>object on the canvas.
+      </div>
+    </div>
+    <div class="bubble-row">
+      <div class="avatar">💬</div>
+      <div class="bubble">
+        How many slides can I work with<br>at the same time?
+      </div>
+    </div>
+    <div class="bubble-row right">
+      <div class="avatar">✨</div>
+      <div class="bubble right">
+        Up to <span class="acc">10 slides</span> in one session.<br>
+        Batch export them all at once<br>as high-resolution PNGs.
+      </div>
+    </div>
+  </div>
+
+  <div class="headline-wrap">
+    <div class="headline">Import once,<br>edit everything.</div>
+    <div class="sub">HTML in, PNG out</div>
+  </div>
+
+  <div class="bottom-line">
+    <span class="brand">HTML-to-Edit Demo</span>
+    <span class="card-num">02 / 02</span>
+  </div>
+</div>
+</body>
+</html>
