@@ -53,36 +53,61 @@ const getDirectText = (el: Element): string => {
   return text.trim();
 };
 
+// Recursively extract text from an element, preserving <br> as newlines
+// and keeping whitespace collapsed to single spaces (except newlines).
+const extractTextWithBreaks = (el: Element): string => {
+  let text = "";
+  el.childNodes.forEach((node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      text += (node.textContent ?? "").replace(/[ \t\r\f]+/g, " ");
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      const e = node as Element;
+      const tag = e.tagName.toLowerCase();
+      if (tag === "br") text += "\n";
+      else if (tag === "style" || tag === "script") {
+        // skip
+      } else text += extractTextWithBreaks(e);
+    }
+  });
+  // Collapse multiple spaces but preserve newlines
+  return text.replace(/[ \t]+/g, " ").replace(/\n +/g, "\n").replace(/ +\n/g, "\n").trim();
+};
+
 const getAllText = (el: Element): string => (el.textContent ?? "").trim();
 
-// Classify an element into one of: text leaf, shape (styled container), or neither.
-const classify = (
-  el: Element,
-  style: CSSStyleDeclaration,
-): "text" | "shape" | "skip" => {
+// Classify how an element should be emitted.
+// - "text": has visible text content (may also be styled → emit shape beneath)
+// - "shape": styled container without direct text but with rich children (recurse)
+// - "shape-leaf": styled container with no text and no children (e.g., .tl-dot)
+// - "skip": no styling, no text (just recurse)
+type Classify = "text" | "shape" | "shape-leaf" | "skip";
+
+const classify = (el: Element, style: CSSStyleDeclaration): Classify => {
   const tag = el.tagName.toLowerCase();
 
   if (tag === "br" || tag === "style" || tag === "script" || tag === "link" || tag === "meta")
     return "skip";
   if (tag === "img") return "skip"; // handled separately
 
-  // Contains any element-children with their own rendered text? If yes, skip
-  // it as a text object (we'll recurse). But if it has its own background we
-  // still want to emit a shape for it.
   const children = Array.from(el.children);
   const hasRichChildren = children.some((c) => getAllText(c).length > 0);
-
+  const directText = getDirectText(el);
   const styled = hasMeaningfulBackground(style) || hasBorder(style);
-  const direct = getDirectText(el);
 
-  if (!hasRichChildren && direct.length > 0) {
-    // Leaf-like text element. Emit both shape (if styled) and text? To keep
-    // it simple, if styled AND has direct text we prefer text (inherits bg).
-    // The user can always add a shape manually.
+  // Element has its own direct text — treat it as a text element.
+  // We include cases with child elements too (like <div>A<span>B</span>C</div>),
+  // because Konva text can't render mixed inline styling anyway, so we flatten.
+  if (directText.length > 0) {
     return "text";
   }
 
-  if (styled) return "shape";
+  // No direct text, but contains text-bearing children — this is a container.
+  if (hasRichChildren) {
+    return styled ? "shape" : "skip";
+  }
+
+  // Empty element — only interesting if it has a background (decorative dot, line, circle).
+  if (styled) return "shape-leaf";
 
   return "skip";
 };
@@ -108,9 +133,10 @@ const buildText = (
     ? align
     : "left";
 
-  const text = (el.textContent ?? "").replace(/\s+/g, " ").trim();
+  const text = extractTextWithBreaks(el);
   const displayKind = style.display;
   const isInline = displayKind.startsWith("inline");
+  const isMultiLine = text.includes("\n");
 
   // Inline elements often report a tight rect. Pad the width generously so
   // Konva doesn't clip short labels when font metrics differ. We also bias
@@ -124,10 +150,8 @@ const buildText = (
     : Math.max(10, Math.round(rect.width));
 
   // Single-line short labels: let Konva auto-size so bold font metrics don't clip.
-  // We treat anything short + single-line as a label regardless of CSS display,
-  // because flex/grid items often report display:"block" even when visually inline.
   const isSingleLineLabel =
-    !text.includes("\n") && text.length <= 24 && rect.height < fontSize * 2.2;
+    !isMultiLine && text.length <= 24 && rect.height < fontSize * 2.2;
 
   return {
     id: uid(),
@@ -302,15 +326,32 @@ export async function parseHtmlToSlide(
       }
 
       const kind = classify(el, style);
+      const styled = hasMeaningfulBackground(style) || hasBorder(style);
+
+      if (kind === "text") {
+        // If the element is also styled (bg, border), emit shape FIRST (below text)
+        if (styled) {
+          objects.push(buildShape(el, rect, style, rootRect));
+        }
+        objects.push(buildText(el, rect, style, rootRect));
+        return; // don't recurse — text already covers all descendants
+      }
 
       if (kind === "shape") {
         objects.push(buildShape(el, rect, style, rootRect));
-      } else if (kind === "text") {
-        objects.push(buildText(el, rect, style, rootRect));
-        return; // don't recurse into text leaves
+        // Recurse into children to get nested elements
+        for (const child of Array.from(el.children)) {
+          walk(child);
+        }
+        return;
       }
 
-      // Recurse into children
+      if (kind === "shape-leaf") {
+        objects.push(buildShape(el, rect, style, rootRect));
+        return; // no children to recurse
+      }
+
+      // "skip" — just recurse
       for (const child of Array.from(el.children)) {
         walk(child);
       }
