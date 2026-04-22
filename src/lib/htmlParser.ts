@@ -233,6 +233,45 @@ const buildImage = async (
   };
 };
 
+// Extract url(...) from CSS background-image. Returns null if it's a gradient or none.
+const extractBgImageUrl = (bgImage: string): string | null => {
+  if (!bgImage || bgImage === "none") return null;
+  // Match url("...") or url('...') or url(...) but NOT gradient functions
+  const m = bgImage.match(/url\(["']?([^"')]+)["']?\)/);
+  if (!m) return null;
+  const url = m[1];
+  // Skip data: gradients encoded as SVG, or gradient-like patterns
+  if (url.startsWith("data:image/svg+xml")) return null;
+  return url;
+};
+
+// Build an ImageObject from a CSS background-image
+const buildBgImage = async (
+  el: Element,
+  rect: DOMRect,
+  style: CSSStyleDeclaration,
+  root: DOMRect,
+  bgUrl: string,
+): Promise<ImageObject> => {
+  const src = await imageToDataURL(bgUrl);
+  const tag = el.tagName.toLowerCase();
+  const cls = el.className ? `.${String(el.className).split(" ")[0]}` : "";
+  return {
+    id: uid(),
+    type: "image",
+    name: `${tag}${cls} bg`,
+    visible: true,
+    locked: false,
+    x: Math.round(rect.left - root.left),
+    y: Math.round(rect.top - root.top),
+    width: Math.round(rect.width),
+    height: Math.round(rect.height),
+    rotation: 0,
+    opacity: parseFloat(style.opacity) || 1,
+    src,
+  };
+};
+
 const imageToDataURL = async (src: string): Promise<string> => {
   // Best-effort convert to dataURL so our canvas export isn't blocked by CORS.
   // If the image is already a dataURL or local blob, return as-is.
@@ -305,6 +344,17 @@ export async function parseHtmlToSlide(
     const objects: EditableObject[] = [];
     const pending: Promise<void>[] = [];
 
+    // Body-level background image (e.g., full-bleed card background)
+    const bodyBgUrl = extractBgImageUrl(bodyStyle.backgroundImage);
+    if (bodyBgUrl) {
+      pending.push(
+        buildBgImage(body, rootRect, bodyStyle, rootRect, bodyBgUrl).then((o) => {
+          o.name = "slide bg image";
+          objects.unshift(o); // behind everything
+        }),
+      );
+    }
+
     const walk = (el: Element) => {
       const win = iframe.contentWindow!;
       const style = win.getComputedStyle(el);
@@ -327,6 +377,16 @@ export async function parseHtmlToSlide(
 
       const kind = classify(el, style);
       const styled = hasMeaningfulBackground(style) || hasBorder(style);
+
+      // Check for CSS background-image: url(...) on ANY element
+      const bgUrl = extractBgImageUrl(style.backgroundImage);
+      if (bgUrl) {
+        pending.push(
+          buildBgImage(el, rect, style, rootRect, bgUrl).then((o) =>
+            void objects.push(o),
+          ),
+        );
+      }
 
       if (kind === "text") {
         // If the element is also styled (bg, border), emit shape FIRST (below text)

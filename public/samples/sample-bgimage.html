@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1080px; height: 1350px; overflow: hidden; background: #0D1117; }
+.card {
+  width: 1080px; height: 1350px;
+  font-family: 'Pretendard Variable', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Full-bleed background image via CSS */
+.hero {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 700px;
+  background-image: url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1080&q=80");
+  background-size: cover;
+  background-position: center;
+}
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 700px;
+  background: linear-gradient(180deg, transparent 40%, #0D1117 100%);
+}
+
+.content {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FF6B35;
+  color: #000;
+  font-size: 22px;
+  font-weight: 800;
+  padding: 10px 24px;
+  border-radius: 100px;
+  width: fit-content;
+}
+
+.title {
+  font-size: 72px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.desc {
+  font-size: 30px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.6;
+}
+
+/* Inline image in a card */
+.avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+.avatar-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-image: url("https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=128&q=80");
+  background-size: cover;
+  background-position: center;
+  border: 3px solid #FF6B35;
+}
+.avatar-info {
+  font-size: 24px;
+  color: rgba(255,255,255,0.6);
+}
+.avatar-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer {
+  position: absolute;
+  bottom: 40px;
+  left: 72px; right: 72px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 22px;
+  color: rgba(255,255,255,0.25);
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="hero"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="content">
+    <span class="badge">FEATURED</span>
+    <div class="title">Explore the<br>Mountain Peaks</div>
+    <div class="desc">Discover breathtaking views and<br>unforgettable hiking adventures.</div>
+
+    <div class="avatar-row">
+      <div class="avatar-img"></div>
+      <div>
+        <div class="avatar-name">Alex Kim</div>
+        <div class="avatar-info">Travel Guide · 5 min read</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>HTML-to-Edit Demo</span>
+    <span>03 / 03</span>
+  </div>
+</div>
+</body>
+</html>

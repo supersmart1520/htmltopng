@@ -26,7 +26,7 @@ export default function App() {
     if (demoLoaded.current) return;
     demoLoaded.current = true;
     (async () => {
-      const files = ["/samples/sample-timeline.html", "/samples/sample-faq.html"];
+      const files = ["/samples/sample-timeline.html", "/samples/sample-faq.html", "/samples/sample-bgimage.html"];
       const parsed = await Promise.all(
         files.map(async (f) => {
           const html = await fetch(f).then((r) => r.text());
